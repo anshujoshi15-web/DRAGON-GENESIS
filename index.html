@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>HOJ Dragon Genesis · House of Joshi</title><meta name="description" content="Born from treasure. Forged in fire. Destined to rule. Explore HOJ Dragon Genesis in 3D.">
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Aurum Hatch · House of Joshi</title><meta name="description" content="Born from treasure. Forged in fire. Destined to rule. Explore Aurum Hatch in 3D.">
 <style>
 *{box-sizing:border-box}
 body{margin:0;height:450vh;color:#251e18;background:#f6f2e8}
@@ -250,9 +250,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{
  #next{min-height:30px;margin-top:0}article{padding-bottom:0}
 }
 </style>
-<div id="story"><main><header><button class="brand" aria-label="View HOJ Dragon Genesis logo" aria-haspopup="dialog"><canvas id="crestSmall" width="160" height="160"></canvas><span><b>HOJ</b>Dragon Genesis</span></button><nav><button>Egg</button><button>Hatching</button><button>Little</button><button>Young</button><button>Real</button><button>Adult</button><button>Flight</button></nav><div class="audioControls"><button id="hatchSound" title="Play egg hatch sound">Hear hatch</button><button id="roar" hidden>Roar</button><button id="coins" aria-label="Falling coins" aria-pressed="true">Coins on</button><button id=sound aria-pressed="false"><span aria-hidden="true">▂▅▇▃</span> Sound off</button></div></header>
+<div id="story"><main><header><button class="brand" aria-label="View Aurum Hatch logo" aria-haspopup="dialog"><canvas id="crestSmall" width="160" height="160"></canvas><span><b>HOJ</b>Aurum Hatch</span></button><nav><button>Egg</button><button>Hatching</button><button>Little</button><button>Young</button><button>Real</button><button>Adult</button><button>Flight</button></nav><div class="audioControls"><button id="hatchSound" title="Play egg hatch sound">Hear hatch</button><button id="roar" hidden>Roar</button><button id="coins" aria-label="Falling coins" aria-pressed="true">Coins on</button><button id=sound aria-pressed="false"><span aria-hidden="true">▂▅▇▃</span> Sound off</button></div></header>
 <section id="stage" aria-label="Interactive 3D dragon egg and dragon"><div class=ring></div><div id=shade></div></section><article><small></small> <select id="finish" aria-label="Dragon finish"></select><h1></h1><p></p><button id=next></button><button id="read">✦ Hatchery</button></article>
-<footer><button id=scrollBtn><b>↓</b>Scroll to explore</button><div id="orbit"><button id="minus" aria-label="Zoom out">−</button><button id="reset">Drag to rotate · Reset</button><button id="plus" aria-label="Zoom in">+</button></div><div><span id=count></span><progress max=1 value=0></progress>07<select id="chapter" aria-label="Jump to a dragon stage"><option value="0">Egg</option><option value="1">Hatching</option><option value="2">Little dragon</option><option value="3">Young dragon</option><option value="4">Real dragon</option><option value="5">Adult dragon</option><option value="6">Flight</option><option value="7">Fire breath</option><option value="8">Camera approach</option><option value="9">Egg model</option></select></div></footer></main></div><section id="model" aria-label="Dragon Egg Model">
+<footer><div class="playback"><button id="autoPlay" aria-label="Play dragon animation">▶ Play</button><button id=scrollBtn><b>↓</b>Scroll to explore</button></div><div id="orbit"><button id="minus" aria-label="Zoom out">−</button><button id="reset">Drag to rotate · Reset</button><button id="plus" aria-label="Zoom in">+</button></div><div><span id=count></span><progress max=1 value=0></progress>07<select id="chapter" aria-label="Jump to a dragon stage"><option value="0">Egg</option><option value="1">Hatching</option><option value="2">Little dragon</option><option value="3">Young dragon</option><option value="4">Real dragon</option><option value="5">Adult dragon</option><option value="6">Flight</option><option value="7">Fire breath</option><option value="8">Camera approach</option><option value="9">Egg model</option></select></div></footer></main></div><section id="model" aria-label="Dragon Egg Model">
 <div class="intro"><small>House of Joshi · December 8, 2026</small>
 <h2>The Dragon <i>Egg Model</i></h2>
 <p>Each collectible would double as an on-chain receipt for metal held in a vault. Its artwork would reflect the metal mix you choose. At hatch, you’d discover your dragon, its number and its starting metal weight.</p>
@@ -386,7 +386,12 @@ header button.brand{padding:0;justify-self:start;text-align:left;gap:8px;text-tr
 @media(max-width:650px){.brand span{display:none}.brand canvas{width:44px}}
 @media(max-height:480px){.brand canvas{width:38px}}
 </style>
-<dialog id="crestBox" aria-labelledby="crestTitle"><button id="crestClose" aria-label="Close logo">×</button><canvas id="crestView" width="1024" height="1024" role="img" aria-label="A golden dragon guarding a faceted egg"></canvas><h2 id="crestTitle">HOJ Dragon Genesis</h2><p>Born from treasure. Forged in fire. Destined to rule.</p><button id="crestSave">Save logo PNG ↓</button></dialog>
+<style>
+.playback{gap:14px}
+#autoPlay{border-radius:24px;background:linear-gradient(115deg,#f4bd76,#ffe8b1);color:#2b1720;justify-content:center;width:98px;min-height:42px;letter-spacing:1px}
+@media(max-width:1100px){.playback #scrollBtn{display:none}#autoPlay{width:76px;font-size:10px}}
+@media(max-width:400px){#autoPlay{width:63px;font-size:9px;letter-spacing:0}#orbit{gap:3px}#orbit #minus,#orbit #plus{width:35px;height:35px}}
+</style><dialog id="crestBox" aria-labelledby="crestTitle"><button id="crestClose" aria-label="Close logo">×</button><canvas id="crestView" width="1024" height="1024" role="img" aria-label="A golden dragon guarding a faceted egg"></canvas><h2 id="crestTitle">Aurum Hatch</h2><p>Born from treasure. Forged in fire. Destined to rule.</p><button id="crestSave">Save logo PNG ↓</button></dialog>
 <dialog id="nursery" aria-labelledby="hTitle">
 <button id="dismiss" aria-label="Close hatchery">×</button>
 <section><div><strong>✦ &nbsp; HATCHERY &nbsp; / &nbsp; DEMO</strong>
@@ -695,7 +700,7 @@ dust.setAttribute('position',new T.Float32BufferAttribute(Array.from({length:440
 const sparks=new T.Points(dust,new T.PointsMaterial({color:0xffbd6a,size:.038,transparent:true,opacity:.85,depthWrite:false,blending:T.AdditiveBlending}))
 scene.add(sparks)
 const pages=[
-['The egg','HOJ Dragon','Genesis','Born from treasure. Forged in fire. Destined to rule.','Start hatching'],
+['The egg','Aurum','Hatch','Born from treasure. Forged in fire. Destined to rule.','Start hatching'],
 ['Hatching','First','Light','The shell opens. At hatch, a draw sets the starting metal backing between $0.60 and $1.40.','Meet the little dragon'],
 ['Little dragon','Little','Dragon','A hatchling sees the world for the first time. Rare eggs would receive extra gold once funded.','Watch it grow'],
 ['Young dragon','Young','Dragon','Tiny wings stretch into a canopy of crystal scales. Daily care packs would help keep the dragon healthy.','Spread its wings'],
@@ -1918,8 +1923,46 @@ function renderSeal(time){
 }
 $('.brand').onclick=()=>{sealDirty=true;logoBox.showModal()}
 $('#crestClose').onclick=()=>logoBox.close()
-$('#crestSave').onclick=()=>{const a=D.createElement('a');a.href=logoView.toDataURL();a.download='HOJ-Dragon-Genesis.png';a.click()}
-function draw(time){renderSeal(time);const progress=lab.open?hatchFrame(time):T.MathUtils.clamp(scrollY/storyLength(),0,1)
+$('#crestSave').onclick=()=>{const a=D.createElement('a');a.href=logoView.toDataURL();a.download='Aurum-Hatch.png';a.click()}
+const playButton=$('#autoPlay')
+let playing=false,playPosition=0,lastFrame=null
+function setPlaying(value){
+ playing=value
+ lastFrame=null
+ playButton.textContent=value?'Ⅱ Pause':'▶ Play'
+ playButton.setAttribute('aria-label',value?'Pause dragon animation':'Play dragon animation')
+}
+function pauseDragon(){if(playing)setPlaying(false)}
+playButton.onclick=()=>{
+ if(playing)return pauseDragon()
+ const length=storyLength()
+ if(length<=0)return
+ playPosition=Math.max(0,scrollY/length)
+ if(playPosition>=.995)playPosition=0
+ scrollTo({top:playPosition*length,behavior:'instant'})
+ setPlaying(true)
+}
+function animateStory(time){
+ if(!playing)return
+ if(document.hidden||lab.open||logoBox.open)return pauseDragon()
+ const length=storyLength()
+ if(length<=0||Math.abs(scrollY-playPosition*length)>6)return pauseDragon()
+ const dt=lastFrame===null?0:Math.min(.15,(time-lastFrame)/1000)
+ lastFrame=time
+ playPosition=Math.min(1,playPosition+dt/32)
+ scrollTo({top:playPosition*length,behavior:'instant'})
+ if(playPosition>=1)pauseDragon()
+}
+for(const event of ['wheel','touchmove'])window.addEventListener(event,pauseDragon,{passive:true})
+document.addEventListener('visibilitychange',pauseDragon)
+document.addEventListener('keydown',e=>{
+ if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End','Escape',' '].includes(e.key)&&e.target!==playButton)pauseDragon()
+})
+document.addEventListener('click',e=>{
+ if(!playButton.contains(e.target)&&e.target.closest('nav,#next,#scrollBtn,#read,.brand'))pauseDragon()
+},true)
+chapter.addEventListener('change',pauseDragon)
+function draw(time){animateStory(time);renderSeal(time);const progress=lab.open?hatchFrame(time):T.MathUtils.clamp(scrollY/storyLength(),0,1)
 const pathProgress=progress/.7875
 const p=Math.min(1,pathProgress/.48),f=T.MathUtils.clamp((pathProgress-.48)/.2,0,1),i=f>.32?6:Math.round(p*5),t=time*.001
 const ramp=(a,b)=>T.MathUtils.smoothstep(f,a,b)
@@ -1927,7 +1970,7 @@ const load=ramp(.01,.15)*(1-ramp(.15,.285)),air=ramp(.15,.65),lift=ramp(.15,.49)
 const cycle=t*6.55,stroke=Math.sin(cycle),hover=.112*Math.sin(cycle-1.08)+.062*Math.sin(t*1.74)
 const tuck=ramp(.225,.53)
 
-if(i!==active&&pages[i]){active=i;$('#hatchSound').hidden=i>1;$('#roar').hidden=i<5;$('#read').style.display=i===6?'none':'inline-block';let [l,a,b,c,d]=pages[i];$('small').textContent='0'+(i+1)+'  /  '+l;$('h1').classList.toggle('genesis',i===0);$('h1').innerHTML=i===0?'HOJ Dragon <i>Genesis</i>':a+'<br><i>'+b+'</i>';$('p').textContent=c;$('#next').innerHTML=d+'<b>↗</b>';$('#count').textContent='0'+(i+1);buttons.forEach((b,j)=>b.classList.toggle('on',i===j));$('#scrollBtn').innerHTML=i===6?'<b>↓</b>Explore the model':'<b>↓</b>Scroll to explore'}
+if(i!==active&&pages[i]){active=i;$('#hatchSound').hidden=i>1;$('#roar').hidden=i<5;$('#read').style.display=i===6?'none':'inline-block';let [l,a,b,c,d]=pages[i];$('small').textContent='0'+(i+1)+'  /  '+l;$('h1').classList.toggle('genesis',i===0);$('h1').innerHTML=i===0?a+' <i>'+b+'</i>':a+'<br><i>'+b+'</i>';$('p').textContent=c;$('#next').innerHTML=d+'<b>↗</b>';$('#count').textContent='0'+(i+1);buttons.forEach((b,j)=>b.classList.toggle('on',i===j));$('#scrollBtn').innerHTML=i===6?'<b>↓</b>Explore the model':'<b>↓</b>Scroll to explore'}
 $('progress').value=progress
 const section=progress>.7875?8:progress>.54?7:i
 if(document.activeElement!==chapter&&chapter.selectedIndex!==section)chapter.selectedIndex=section
