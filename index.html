@@ -1933,10 +1933,14 @@ function setPlaying(value){
  playButton.setAttribute('aria-label',value?'Pause dragon animation':'Play dragon animation')
 }
 function pauseDragon(){if(playing)setPlaying(false)}
-playButton.onclick=()=>{
+playButton.onclick=event=>{
  if(playing)return pauseDragon()
  const length=storyLength()
  if(length<=0)return
+ if(!mutedByUser&&(touchDevice||event?.pointerType==='touch')&&soundtrack?.ac.state!=='running'){
+  // Unlock on the tap and leave the hatch cue synced to the animation.
+  enableSound(s=>s.confirm())
+ }
  playPosition=Math.max(0,scrollY/length)
  if(playPosition>=.995)playPosition=0
  scrollTo({top:playPosition*length,behavior:'instant'})
