@@ -935,12 +935,11 @@ function hatchAudio(rate){
  for(let i=0;i<signal.length;i++)signal[i]=Math.tanh(signal[i]*1.36)*Math.min(1,(signal.length-i)/(rate*.08))
  return signal
 }
-function createSoundtrack(){
- const ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()
+function createSoundtrack(ac){
  const master=ac.createGain(),limiter=ac.createDynamicsCompressor()
  limiter.threshold.value=-17;limiter.knee.value=10;limiter.ratio.value=5;limiter.attack.value=.004;limiter.release.value=.24
  master.gain.value=0;master.connect(limiter).connect(ac.destination)
- const pan=ac.createStereoPanner();pan.connect(master)
+ const pan=ac.createStereoPanner?.()||ac.createGain();pan.connect(master)
  const echo=ac.createConvolver(),tail=ac.createBuffer(2,Math.floor(ac.sampleRate*1.45),ac.sampleRate)
  for(let channel=0;channel<2;channel++){
   const samples=tail.getChannelData(channel)
@@ -1125,13 +1124,13 @@ function createSoundtrack(){
  let prev=-1,lastWing=null,hidden=false
  const smooth=(param,v,d=.045)=>param.setTargetAtTime(v,ac.currentTime,d)
  function mute(v){if(v)endFlame();hidden=v;smooth(master.gain,v?0:.69,.055)}
- function visibility(){mute(document.hidden||scrollY>storyLength()+innerHeight*.5)}
+ function visibility(){mute(document.hidden||(!lab.open&&scrollY>storyLength()+innerHeight*.5))}
  document.addEventListener('visibilitychange',visibility)
  visibility()
  function update(progress,t,cycle,air,spread,crossing){
-  const gone=document.hidden||scrollY>storyLength()+innerHeight*.5
+  const gone=document.hidden||(!lab.open&&scrollY>storyLength()+innerHeight*.5)
   if(gone!==hidden)mute(gone)
-  if(gone){prev=progress;return}
+  if(gone||ac.state!=='running'){prev=progress;return}
   const now=ac.currentTime,flight=progress>.7875?T.MathUtils.smoothstep(progress,.7875,.955):0
   const fire=lensFire.visible?lensUniforms.power.value:blast.visible?plasma.uniforms.power.value:0
   if(prev>=0&&progress>=.853&&prev<.853)roar(true)
@@ -1143,7 +1142,7 @@ function createSoundtrack(){
    jaw.rotation.z=Math.min(jaw.rotation.z,-voiceLevel*(.59+.06*Math.sin(18*elapsed)))
    head.rotation.z+=voiceLevel*.073
   }
-  smooth(pan.pan,air*(1-flight)*(.42-.76*T.MathUtils.smoothstep(crossing,.075,.535)+.68*T.MathUtils.smoothstep(crossing,.53,1)),.09)
+  if(pan.pan)smooth(pan.pan,air*(1-flight)*(.42-.76*T.MathUtils.smoothstep(crossing,.075,.535)+.68*T.MathUtils.smoothstep(crossing,.53,1)),.09)
   const strokeIndex=Math.floor((cycle+.86)/(2*Math.PI))
   if(lastWing!==null&&strokeIndex>lastWing&&spread>.33){
    wingbeat(spread*(.34+.12*flight)*(1-.65*voiceLevel)*(1-.42*fire))
@@ -1160,25 +1159,91 @@ function createSoundtrack(){
   if(prev>.515&&progress<=.515)hit(105,40,.35,.135)
   prev=progress
  }
- return {update,roar,crack,stop(){
+ return {ac,update,roar,crack,confirm(){hit(740,980,.18,.13)},stop(){
   document.removeEventListener('visibilitychange',visibility);mute(true)
   setTimeout(()=>ac.close(),245)
  }}
 }
-$('#hatchSound').onclick=()=>{
- if(!soundtrack)toggleSound.click()
- soundtrack.crack()
+let pendingEffect=null,oldSessionType
+function soundStatus(label){
+ toggleSound.lastChild.nodeValue=' '+label
+ toggleSound.setAttribute('aria-pressed',String(label==='Sound on'))
+}
+function syncAudio(){
+ if(!soundtrack)return
+ const {ac}=soundtrack
+ if(ac.state==='closed'){disableSound();return}
+ if(ac.state!=='running'){soundStatus('Resume');return}
+ soundStatus('Sound on')
+ const play=pendingEffect
+ pendingEffect=null
+ if(play&&!document.hidden)play(soundtrack)
+}
+function wakeAudio(prime=false){
+ if(!soundtrack||document.hidden)return
+ const {ac}=soundtrack
+ if(ac.state!=='running'&&ac.state!=='closed'){
+  try{Promise.resolve(ac.resume()).then(syncAudio,syncAudio)}catch{soundStatus('Resume')}
+ }
+ if(prime){
+  // Start a single silent sample within the tap gesture for mobile WebKit.
+  const unlock=ac.createBufferSource()
+  unlock.buffer=ac.createBuffer(1,1,ac.sampleRate)
+  unlock.connect(ac.destination);unlock.start(0)
+ }
+ syncAudio()
+}
+function disableSound(){
+ pendingEffect=null
+ if(soundtrack){
+  soundtrack.ac.onstatechange=null
+  soundtrack.stop()
+  soundtrack=null
+ }
+ try{if(oldSessionType!=null)navigator.audioSession.type=oldSessionType}catch{}
+ oldSessionType=undefined
+ soundStatus('Sound off')
+}
+function enableSound(effect){
+ let ac
+ try{
+  if(!soundtrack){
+   try{
+    if(navigator.audioSession){
+     oldSessionType=navigator.audioSession.type
+     navigator.audioSession.type='playback'
+    }
+   }catch{}
+   ac=new (window.AudioContext||window.webkitAudioContext)()
+   // Request playback before generating the effect buffers.
+   if(ac.state!=='running')Promise.resolve(ac.resume()).catch(()=>{})
+   soundtrack=createSoundtrack(ac)
+   ac.onstatechange=syncAudio
+  }
+  pendingEffect=effect
+  wakeAudio(true)
+ }catch(err){
+  if(ac&&!soundtrack)ac.close()
+  disableSound()
+  soundStatus('Retry')
+  console.warn('Audio unavailable',err)
+ }
 }
 toggleSound.onclick=()=>{
- if(soundtrack){soundtrack.stop();soundtrack=null}
- else soundtrack=createSoundtrack()
- toggleSound.setAttribute('aria-pressed',String(!!soundtrack))
- toggleSound.lastChild.nodeValue=soundtrack?' Sound on':' Sound off'
+ if(soundtrack?.ac.state==='running')disableSound()
+ else enableSound(s=>s.confirm())
 }
-$('#roar').onclick=()=>{
- if(!soundtrack)toggleSound.click()
- soundtrack.roar(scrollY/storyLength()>.78)
+$('#hatchSound').onclick=()=>enableSound(s=>s.crack())
+$('#roar').onclick=()=>enableSound(s=>s.roar(scrollY/storyLength()>.78))
+function recoverSound(event){
+ if(!soundtrack||soundtrack.ac.state==='running'||document.hidden)return
+ if(event.target?.closest?.('#sound,#roar,#hatchSound'))return
+ wakeAudio(event.type==='touchend'||event.type==='click')
 }
+document.addEventListener('touchend',recoverSound,{passive:true})
+document.addEventListener('click',recoverSound)
+document.addEventListener('visibilitychange',recoverSound)
+window.addEventListener('pageshow',recoverSound)
 let mx=0,yaw=0,pitch=0,drag=null,zoom=1
 r.domElement.style.pointerEvents='none'
 const canvas=$('#stage')
