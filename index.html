@@ -888,7 +888,22 @@ chapter.onchange=()=>{
 const storyLength=()=>$('#story').offsetHeight-$('main').offsetHeight
 let active=-1,go=i=>scrollTo({top:storyLength()*(i===7?.719:i===6?.52:i*.0756),behavior:'smooth'})
 let buttons=[...D.querySelectorAll('nav button')];buttons.forEach((b,i)=>b.onclick=()=>go(i))
-$('#next').onclick=$('#scrollBtn').onclick=()=>active===6&&scrollY/storyLength()<.54?go(7):active===6&&scrollY/storyLength()<.9?scrollTo({top:storyLength()*.923,behavior:"smooth"}):active===6?$('#model').scrollIntoView({behavior:'smooth'}):go(active+1)
+let mutedByUser=false
+function advanceStage(){
+ if(active!==6)return go(active+1)
+ const progress=scrollY/storyLength()
+ if(progress<.54)return go(7)
+ if(progress<.9)return scrollTo({top:storyLength()*.923,behavior:'smooth'})
+ $('#model').scrollIntoView({behavior:'smooth'})
+}
+$('#scrollBtn').onclick=advanceStage
+$('#next').onclick=event=>{
+ if(active===0&&!mutedByUser&&(touchDevice||event.pointerType==='touch')&&soundtrack?.ac.state!=='running'){
+  // Start inside the tap so WebKit can authorize audio before scrolling.
+  enableSound(s=>s.crack())
+ }
+ advanceStage()
+}
 // All audio is synthesized locally. A single bus follows the visible story.
 const toggleSound=$('#sound')
 let soundtrack=null
@@ -1205,6 +1220,7 @@ function disableSound(){
  soundStatus('Sound off')
 }
 function enableSound(effect){
+ mutedByUser=false
  let ac
  try{
   if(!soundtrack){
@@ -1230,7 +1246,7 @@ function enableSound(effect){
  }
 }
 toggleSound.onclick=()=>{
- if(soundtrack?.ac.state==='running')disableSound()
+ if(soundtrack?.ac.state==='running'){mutedByUser=true;disableSound()}
  else enableSound(s=>s.confirm())
 }
 $('#hatchSound').onclick=()=>enableSound(s=>s.crack())
